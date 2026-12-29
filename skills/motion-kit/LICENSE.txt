@@ -1,0 +1,86 @@
+Motion Kit License, version 1.0
+
+Copyright (c) 2026 gepetojj (https://github.com/gepetojj/motion-kit)
+
+In short, and without replacing the terms below: use it for anything, personal
+or commercial; change it and share it; keep these credits; if the skill itself
+becomes part of something you sell, credit it there; the videos you make are
+yours, and so is the responsibility for them; there is no warranty.
+
+1. Definitions
+
+"Skill" means this software and its documentation: instructions, references,
+measurements, scripts, templates, components, examples and images made by the
+author, in whole or in substantial part. It does not include Third-Party
+Material (section 6).
+"Output" means what is made by using the Skill, such as videos, stills, sound,
+designs and the source project of a film, except the parts of the Skill copied
+into that project.
+"Product" means anything offered to others, for a price or as part of a
+commercial activity, that contains the Skill or gives others the use of it:
+for example an application, a hosted service, a plugin, a template pack, a
+course or a collection of skills. A video, or a film's source project delivered
+as part of making that film, is not a Product.
+
+2. Permission
+
+Permission is granted, free of charge, to any person or organization that
+obtains a copy of the Skill, to use, copy, modify, merge, publish, distribute,
+sublicense and sell copies of it, for personal and for commercial purposes, on
+the conditions of sections 3 and 4.
+
+3. Keeping the credits
+
+Every copy, fork, modified version or substantial part of the Skill must keep
+the copyright notice above and this license. A modified version must say that
+it was changed, must keep the credit to the original work and must not suggest
+that the author made or endorses the changes.
+
+4. Credit in Products
+
+If you use or redistribute the Skill in a Product, give visible credit in a
+place where its users can reasonably find it, such as the documentation, an
+"about" or credits page, or the product's public page. This text is enough:
+
+    Built with Motion Kit by gepetojj (https://github.com/gepetojj/motion-kit)
+
+5. Output
+
+The author claims no authorship, ownership or other right over Output. You may
+use Output for any purpose, including commercial ones, with no credit due.
+Credit in videos made with the Skill is welcome, and is a request, not a
+condition: "Made with Motion Kit, github.com/gepetojj/motion-kit".
+
+You alone are responsible for your Output and for how you use the Skill. That
+includes the rights to the brands, fonts, images, music, footage, people and
+reference videos you use, the claims you make, and compliance with the law and
+with the terms of the services you use. The author does not review, control or
+approve Output, and is not its author, producer or publisher.
+
+6. Third-Party Material
+
+Fonts, software dependencies, trademarks, product names and other material that
+belong to third parties stay under their owners' terms and are not licensed
+here. See the notices that come with the Skill. Nothing here grants a right to
+use the name or marks of the author or of any third party, except to give the
+credits described above.
+
+7. No warranty
+
+THE SKILL IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY AND
+NONINFRINGEMENT. THE AUTHOR HAS NO DUTY TO SUPPORT, MAINTAIN OR CORRECT IT.
+
+8. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE AUTHOR OR THE
+CONTRIBUTORS BE LIABLE FOR ANY CLAIM, LOSS, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SKILL, ITS USE BY YOU OR BY ANYONE ELSE, OR ANY OUTPUT.
+
+9. End of the permission
+
+The permission ends if you break these terms and do not correct it within 30
+days of learning of it. Sections 5 to 8 remain in force. If a part of this
+license cannot be enforced, the rest stays valid.

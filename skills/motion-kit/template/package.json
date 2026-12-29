@@ -1,0 +1,44 @@
+{
+  "name": "motion-kit-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "stills": "node --experimental-strip-types scripts/render.mjs stills",
+    "review": "node --experimental-strip-types scripts/render.mjs review",
+    "master": "node --experimental-strip-types scripts/render.mjs master",
+    "x": "node --experimental-strip-types scripts/render.mjs x",
+    "jumps": "node --experimental-strip-types scripts/render.mjs jumps",
+    "sound": "node scripts/sound.mjs",
+    "check": "node --experimental-strip-types scripts/render.mjs check",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "energy": "node --experimental-strip-types scripts/render.mjs energy",
+    "farm": "node scripts/farm.mjs film",
+    "loop": "node scripts/loop.mjs",
+    "cuts": "node --experimental-strip-types scripts/render.mjs cuts",
+    "stray": "node scripts/farm.mjs stray",
+    "peek": "node scripts/farm.mjs peek",
+    "gate": "node scripts/farm.mjs gate",
+    "routes": "node scripts/farm.mjs routes",
+    "frames": "node --experimental-strip-types scripts/render.mjs frames",
+    "theme": "node scripts/theme-from-site.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.533",
+    "@remotion/cli": "4.0.533",
+    "@remotion/renderer": "4.0.533",
+    "@types/three": "^0.170.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.533",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

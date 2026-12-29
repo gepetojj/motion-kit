@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
+# renders
+skills/motion-kit/template/out/
+skills/motion-kit/template/package-lock.json
+# reference images rebuilt from other people's films (scripts/study/refimages.py): never in a repository
+skills/motion-kit/references/library/*/frames/
+skills/motion-kit/references/library/*/sheet.jpg
+skills/motion-kit/references/library/*/transitions-*.jpg

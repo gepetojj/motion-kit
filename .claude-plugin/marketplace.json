@@ -1,0 +1,8 @@
+{
+  "name": "motion-kit",
+  "owner": {"name": "gepetojj", "url": "https://github.com/gepetojj"},
+  "description": "Motion Kit: a skill that makes motion graphics films in Remotion.",
+  "plugins": [
+    {"name": "motion-kit", "source": "./", "description": "Original motion graphics films in Remotion, at the level of top product launch films."}
+  ]
+}

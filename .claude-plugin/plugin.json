@@ -1,0 +1,10 @@
+{
+  "name": "motion-kit",
+  "version": "1.6.0",
+  "description": "Original motion graphics films in Remotion, at the level of top product launch films.",
+  "author": {"name": "gepetojj", "url": "https://github.com/gepetojj"},
+  "homepage": "https://github.com/gepetojj/motion-kit",
+  "repository": "https://github.com/gepetojj/motion-kit",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["motion-graphics", "remotion", "video", "animation", "launch-film"]
+}
