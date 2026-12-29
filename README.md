@@ -10,16 +10,16 @@ Made by an agent with this skill, rendered in Remotion, all silent. Click one to
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="samples/leafmark.mp4"><img src="samples/leafmark.webp" alt="Leafmark" width="100%"></a><br><b>Leafmark.</b> An app that keeps the lines you underline in paper books. One pencil line is the whole film. Drawn, no 3D. 16:9, 21 s</td>
-<td width="50%" valign="top"><a href="samples/domino.mp4"><img src="samples/domino.webp" alt="Farol" width="100%"></a><br><b>Farol.</b> Monitoring that finds the fault before the customer complains: dominoes in the light of a lighthouse. 3D. 16:9, 15 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/leafmark.mp4"><img src="samples/leafmark.webp" alt="Leafmark" width="100%"></a><br><b>Leafmark.</b> An app that keeps the lines you underline in paper books. One pencil line is the whole film. Drawn, no 3D. 16:9, 21 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/domino.mp4"><img src="samples/domino.webp" alt="Farol" width="100%"></a><br><b>Farol.</b> Monitoring that finds the fault before the customer complains: dominoes in the light of a lighthouse. 3D. 16:9, 15 s</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="samples/compasso.mp4"><img src="samples/compasso.webp" alt="Compasso" width="100%"></a><br><b>Compasso.</b> Scheduling for pilates studios: a place opens at 17:42 and is taken at 17:44. 3D, light ground. 16:9, 19 s</td>
-<td width="50%" valign="top"><a href="samples/spark-pix.mp4"><img src="samples/spark-pix.webp" alt="Spark CRM: from Pix to commission" width="100%"></a><br><b>Spark CRM: from Pix to commission.</b> One payment receipt walks through the sale, the approval and the commission. Interface under a lens. 16:9, 20 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/compasso.mp4"><img src="samples/compasso.webp" alt="Compasso" width="100%"></a><br><b>Compasso.</b> Scheduling for pilates studios: a place opens at 17:42 and is taken at 17:44. 3D, light ground. 16:9, 19 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/spark-pix.mp4"><img src="samples/spark-pix.webp" alt="Spark CRM: from Pix to commission" width="100%"></a><br><b>Spark CRM: from Pix to commission.</b> One payment receipt walks through the sale, the approval and the commission. Interface under a lens. 16:9, 20 s</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="samples/cume.mp4"><img src="samples/cume.webp" alt="Serra Alta" width="100%"></a><br><b>Serra Alta.</b> Coffee grown at 1,200 metres: the mountains are the ground coffee in the cup. 3D. 4:5, 14 s</td>
-<td width="50%" valign="top"><a href="samples/spark-agent.mp4"><img src="samples/spark-agent.webp" alt="Spark CRM: Spark Agent" width="100%"></a><br><b>Spark CRM: Spark Agent.</b> A night switchboard whose cords plug themselves in. 3D. 9:16, 20 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/cume.mp4"><img src="samples/cume.webp" alt="Serra Alta" width="100%"></a><br><b>Serra Alta.</b> Coffee grown at 1,200 metres: the mountains are the ground coffee in the cup. 3D. 4:5, 14 s</td>
+<td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/spark-agent.mp4"><img src="samples/spark-agent.webp" alt="Spark CRM: Spark Agent" width="100%"></a><br><b>Spark CRM: Spark Agent.</b> A night switchboard whose cords plug themselves in. 3D. 9:16, 20 s</td>
 </tr>
 </table>
 
