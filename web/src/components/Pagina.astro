@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Comando from "./Comando.astro";
 import Filme from "./Filme.astro";
 import Marca from "./Marca.astro";
+import plugin from "../../../.claude-plugin/plugin.json";
 import folha from "../assets/folha.jpg";
 
 import type { Textos } from "../i18n/pt";
@@ -24,7 +25,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication", "@id": `${url}#app`, name: "Motion Kit", applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Linux, Windows", softwareVersion: "1.7.0", inLanguage: t.lang, description: t.descricao, url, image: og,
+      operatingSystem: "macOS, Linux, Windows", softwareVersion: plugin.version, inLanguage: t.lang, description: t.descricao, url, image: og,
       isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       license: `${repo}/blob/main/LICENSE`, sameAs: repo, author: { "@id": `${url}#autor` },
     },
