@@ -1,0 +1,218 @@
+---
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import Comando from "./Comando.astro";
+import Filme from "./Filme.astro";
+import Marca from "./Marca.astro";
+import folha from "../assets/folha.jpg";
+
+import type { Textos } from "../i18n/pt";
+
+interface Props { t: Textos }
+const { t } = Astro.props;
+const repo = "https://github.com/gepetojj/motion-kit";
+const npx = "npx skills add gepetojj/motion-kit";
+const site = Astro.site ?? new URL("http://localhost:4321");
+const url = new URL(t.caminho, site).href;
+const og = new URL(t.lang === "en" ? "/og-en.png" : "/og.png", site).href;
+
+// a curva medida: 59·e^(−0,113·t), do quadro 0 ao 40
+const curva = Array.from({ length: 81 }, (_, i) => `${i ? "L" : "M"}${(i * 12.5).toFixed(1)} ${(4 + 292 * Math.exp(-0.113 * (i / 2))).toFixed(2)}`).join("");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication", "@id": `${url}#app`, name: "Motion Kit", applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows", softwareVersion: "1.7.0", inLanguage: t.lang, description: t.descricao, url, image: og,
+      isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      license: `${repo}/blob/main/LICENSE`, sameAs: repo, author: { "@id": `${url}#autor` },
+    },
+    { "@type": "Person", "@id": `${url}#autor`, name: "gepetojj", url: "https://gepetojj.com/" },
+    { "@type": "FAQPage", mainEntity: t.faq.itens.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ],
+};
+const inteira = "(max-width: 90rem) 92vw, 1312px";
+const nove = "(max-width: 60rem) 92vw, (max-width: 90rem) 68vw, 976px";
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.titulo}</title>
+    <meta name="description" content={t.descricao} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL("/", site).href} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/", site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/en/", site).href} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="gepetojj" />
+    <meta name="theme-color" content="#110d0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.og} />
+    <meta property="og:site_name" content="Motion Kit" />
+    <meta property="og:title" content={t.ogTitulo} />
+    <meta property="og:description" content={t.descricao} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.ogTitulo} />
+    <meta name="twitter:description" content={t.descricao} />
+    <meta name="twitter:image" content={og} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{t.pular}</a>
+    <div class="page">
+      <svg class="linha" aria-hidden="true"></svg>
+
+      <header class="mast">
+        <div class="wrap">
+          <a class="brand" href={t.caminho}><Marca />Motion Kit</a>
+          <nav aria-label={t.nav.rotulo}>
+            <a class="opt" href="#filmes">{t.nav.filmes}</a>
+            <a class="opt" href="#instalar">{t.nav.instalar}</a>
+            <a href={repo}>{t.nav.github}</a>
+            <a href={t.outro.caminho} lang={t.outro.lang} hreflang={t.outro.lang}>{t.outro.rotulo}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="conteudo">
+        <section class="hero wrap">
+          <h1><span class="frase" data-linha="frase">{t.hero.frase}</span> <span class="resto">{t.hero.resto}</span></h1>
+          <div class="hero-lado">
+            <p class="lead">{t.hero.lead}</p>
+            <Comando t={t} texto={npx} rotulo={t.copiarComando} />
+          </div>
+        </section>
+
+        <section class="wrap filmes" id="filmes" aria-labelledby="h-corte">
+          <h2 class="visually-hidden">{t.nav.filmes}</h2>
+          <Filme id="leafmark" t={t} sizes={inteira} larguras={[640, 960, 1280]} cedo />
+          <div class="head">
+            <h2 id="h-corte">{t.corte.h}</h2>
+            <p class="lead">{t.corte.p}</p>
+          </div>
+          <Filme id="domino" t={t} sizes={nove} larguras={[640, 960, 1280]} />
+          <Filme id="compasso" t={t} sizes={nove} larguras={[640, 960, 1280]} />
+          <Filme id="spark-pix" t={t} sizes={inteira} larguras={[640, 960, 1280]} />
+          <div class="par">
+            <Filme id="cume" t={t} sizes="(max-width: 60rem) 92vw, 640px" larguras={[480, 864]} />
+            <Filme id="spark-agent" t={t} sizes="(max-width: 60rem) 70vw, 420px" larguras={[420, 608]} />
+          </div>
+          <p class="nota">{t.notaFilmes}</p>
+        </section>
+
+        <section class="sec wrap curva" aria-labelledby="h-curva">
+          <div class="head">
+            <h2 id="h-curva">{t.curva.h}</h2>
+            <p class="lead">{t.curva.p}</p>
+          </div>
+          <div class="grafico" data-linha="curva">
+            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={curva} vector-effect="non-scaling-stroke" /></svg>
+            <p class="sobe" aria-label={t.curva.frase}>{t.curva.frase.split(" ").map((p) => <><span aria-hidden="true">{p}</span>{" "}</>)}</p>
+          </div>
+          <div class="grafico-pe">
+            <p class="nota">{t.curva.nota}</p>
+            <button class="btn-2 repetir" type="button">{t.curva.botao}</button>
+          </div>
+        </section>
+
+        <section class="sec wrap metodo" aria-labelledby="h-metodo">
+          <div class="head">
+            <h2 id="h-metodo">{t.metodo.h}</h2>
+            <p class="lead">{t.metodo.p}</p>
+          </div>
+          <figure class="folha">
+            <div tabindex="0" role="region" aria-label={t.metodo.folha}><Image src={folha} alt={t.metodo.folhaAlt} widths={[1000, 1500, 2028]} sizes="(max-width: 40rem) 250vw, (max-width: 90rem) 92vw, 1312px" quality={82} /></div>
+            <figcaption class="ficha">{t.metodo.folha}</figcaption>
+          </figure>
+          <ol class="passos">{t.metodo.passos.map(([h, p]) => <li><h3>{h}</h3><p class="passo-texto">{p}</p></li>)}</ol>
+        </section>
+
+        <section class="sec wrap instalar" id="instalar" aria-labelledby="h-instalar" data-linha="instalar">
+          <div class="head">
+            <h2 id="h-instalar">{t.instalar.h}</h2>
+            <p class="lead">{t.instalar.p}</p>
+          </div>
+          <Comando t={t} texto={npx} rotulo={t.copiarComando} />
+          <div class="instalar-grade">
+            <div>
+              <h3>{t.instalar.plugin}</h3>
+              <Comando t={t} texto="/plugin marketplace add gepetojj/motion-kit" />
+              <Comando t={t} texto="/plugin install motion-kit@motion-kit" />
+              <h3>{t.instalar.mao}</h3>
+              <p>{t.instalar.maoTexto}</p>
+              <Comando t={t} texto="~/.claude/skills/motion-kit" />
+            </div>
+            <div>
+              <h3>{t.instalar.precisa}</h3>
+              <ul>{t.instalar.itens.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec wrap usar" aria-labelledby="h-usar">
+          <div class="usar-copy">
+            <h2 id="h-usar">{t.usar.h}</h2>
+            <p class="lead">{t.usar.p}</p>
+          </div>
+          <table>
+            <thead><tr><th scope="col">{t.usar.diga}</th><th scope="col">{t.usar.recebe}</th></tr></thead>
+            <tbody>{t.usar.linhas.map(([a, c, b]) => <tr><th scope="row">{a || <code>{c}</code>}</th><td>{b}</td></tr>)}</tbody>
+          </table>
+        </section>
+
+        <section class="sec wrap faq" aria-labelledby="h-faq">
+          <h2 id="h-faq">{t.faq.h}</h2>
+          <div>{t.faq.itens.map(([q, a]) => <details><summary><h3>{q}</h3></summary><p>{a}</p></details>)}</div>
+        </section>
+
+        <section class="fim" aria-labelledby="h-fim">
+          <div class="wrap">
+            <h2 id="h-fim">{t.fim.h}</h2>
+            <form class="escreve" data-prefixo={t.fim.prefixo}>
+              <label for="frase">{t.fim.rotulo}</label>
+              <div class="folha-frase" data-linha="fim"><textarea id="frase" rows="2" maxlength="600" placeholder={t.fim.exemplo} aria-describedby="dica"></textarea></div>
+              <div class="fim-pe">
+                <p id="dica">{t.fim.dica}</p>
+                <button class="btn" type="submit" data-ok={t.copiado} data-falha={t.falhou}>{t.fim.copiar}</button>
+              </div>
+            </form>
+            <div class="fim-instala"><p>{t.fim.antes}</p><Comando t={t} texto={npx} rotulo={t.copiarComando} /></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <div class="wrap">
+          <a class="assinatura" href="https://gepetojj.com">
+            <svg viewBox="12 2 42 60" height="24" fill="none" aria-hidden="true">
+              <path d="M32 5V56H23C9 56 9 39 32 32C55 25 55 8 41 8H32" stroke="currentColor" stroke-width="6" />
+              <circle cx="32" cy="32" r="3.6" fill="oklch(70% 0.19 42)" />
+            </svg>
+            {t.rodape.assinatura}
+          </a>
+          <p>{t.rodape.nota}</p>
+          <div class="foot-links"><a href={`${repo}/blob/main/LICENSE`}>{t.rodape.licenca}</a><a href={repo}>{t.rodape.codigo}</a></div>
+        </div>
+      </footer>
+      <p class="visually-hidden" role="status" id="aviso"></p>
+    </div>
+    <script>import "../scripts/linha.ts";</script>
+  </body>
+</html>

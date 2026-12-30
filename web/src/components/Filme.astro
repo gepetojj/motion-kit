@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import { filme, type Id } from "../data/filmes";
+import type { Textos } from "../i18n/pt";
+
+interface Props { id: Id; t: Textos; sizes: string; larguras: number[]; cedo?: boolean }
+const { id, t, sizes, larguras, cedo } = Astro.props;
+const f = filme(id);
+const x = t.filmes[id];
+---
+<article class={`filme filme--${id}`} data-filme={id} data-entra={f.entra.join()} data-sai={f.sai.join()}>
+  <div class="tela" style={`aspect-ratio:${f.w}/${f.h}`}>
+    <Image src={f.poster} alt={`${x.nome}. ${x.pedido}`} widths={larguras} sizes={sizes} quality={80} loading={cedo ? "eager" : "lazy"} />
+    <video data-src={f.video} data-inicio={f.inicio} width={f.w} height={f.h} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <svg class="encaixe" viewBox={`0 0 ${f.w} ${f.h}`} aria-hidden="true">
+      <g transform={f.transform} style={`stroke-width:${f.transform ? f.traco * 1.5 : f.traco}`}>{f.paths.map((d) => <path d={d} />)}</g>
+    </svg>
+  </div>
+  <div class="legenda">
+    <h3>{x.nome}</h3>
+    <div class="legenda-texto">
+      <p class="pedido">{x.pedido}</p>
+      <p class="passa">{x.traco}</p>
+      {x.tela && <p class="ficha">{x.tela}</p>}
+    </div>
+    <div class="legenda-fim">
+      <p class="ficha">{x.formato}</p>
+      <button class="tocar" type="button" data-tocar={t.filme.tocar} data-pausar={t.filme.pausar} aria-label={`${t.filme.tocar} ${t.filme.de} ${x.nome}`} data-nome={`${t.filme.de} ${x.nome}`}>{t.filme.tocar}</button>
+      <a class="abrir" href={f.video} aria-label={`${t.filme.abrir} ${x.nome}`}>{t.filme.abrir}</a>
+    </div>
+  </div>
+</article>

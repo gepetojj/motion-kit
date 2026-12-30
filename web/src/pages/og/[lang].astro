@@ -1,0 +1,36 @@
+---
+// Fonte das imagens de compartilhamento (public/og.png e og-en.png): capture em 1200 × 630.
+import "../../styles/global.css";
+import { Image } from "astro:assets";
+import Marca from "../../components/Marca.astro";
+import { filme } from "../../data/filmes";
+import { pt } from "../../i18n/pt";
+import { en } from "../../i18n/en";
+export const getStaticPaths = () => [{ params: { lang: "pt" }, props: { t: pt, corpo: 118, topo: 150, risco: 500 } }, { params: { lang: "en" }, props: { t: en, corpo: 86, topo: 122, risco: 500 } }];
+const { t, corpo, topo, risco } = Astro.props;
+const f = filme("compasso");
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" /><meta name="robots" content="noindex" /><title>og</title>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+    <style define:vars={{ corpo: `${corpo}px`, topo: `${topo}px` }}>
+      body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+      .m { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 500; }
+      h1 { position: absolute; left: 60px; top: var(--topo); font-size: var(--corpo); line-height: 1.16; letter-spacing: -0.05em; max-width: none; white-space: nowrap; }
+      .t { position: absolute; left: 560px; top: 330px; width: 576px; border-radius: 12px; }
+      svg.l { position: absolute; inset: 0; }
+      svg.l path { fill: none; stroke: var(--color-accent); stroke-width: 6; stroke-linecap: round; }
+    </style>
+  </head>
+  <body>
+    <div class="m"><Marca size={44} />Motion Kit</div>
+    <h1>{t.hero.frase}<br />{t.hero.resto}</h1>
+    <Image class="t" src={f.poster} alt="" width={1152} />
+    <svg class="l" viewBox="0 0 1200 630" width="1200" height="630">
+      <path d={`M64 ${topo + 0 + corpo * 1.09}C240 ${topo + -4 + corpo * 1.09} 420 ${topo + 6 + corpo * 1.09} ${risco} ${topo + 0 + corpo * 1.09}H1140Q1168 ${topo + 0 + corpo * 1.09} 1168 ${topo + 28 + corpo * 1.09}V589Q1168 617.5 1140 617.5H1136`} />
+      <g transform="translate(560 330) scale(.45)"><path style="stroke-width:12" d="M1280 639H896A279 276 0 0 1 617 364A279 276 0 0 1 896 88A279 276 0 0 1 1175 364A279 276 0 0 1 896 639" /></g>
+    </svg>
+  </body>
+</html>
