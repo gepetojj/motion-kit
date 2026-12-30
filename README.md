@@ -79,7 +79,7 @@ skills/motion-kit/
   evals/         test briefs and the source of twelve films made with the skill
 ```
 
-**Films are silent.** The skill puts everything into the picture. When you want music, effects or a voice, your agent makes them outside it, with a tool such as [ElevenLabs](https://elevenlabs.io) or a track of yours, and `npm run sound` joins them to the finished film.
+**Films are silent.** The skill puts everything into the picture. When you want music, effects or a voice, your agent makes them outside it, with a tool such as [ElevenLabs](https://elevenlabs.io) or a track of yours. [`sound.md`](skills/motion-kit/references/sound.md) tells it how: what to ask for, how to choose a take by measuring, how to place each effect on its frame, and how to join the mix to the finished film.
 
 **Films are drawn, interface under a lens, or a 3D stage**, whichever the idea asks for. 3D is never the default.
 

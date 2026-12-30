@@ -5,7 +5,7 @@ license: Motion Kit License 1.0 (free for personal and commercial use, credit wh
 compatibility: Needs Node.js 22.6+, ffmpeg and a Chromium that Remotion can run (downloaded on first render). The study tools need Python 3 with numpy, scipy, pillow and opencv. Made for coding agents with a shell and image viewing.
 metadata:
   author: gepetojj
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Motion Kit
@@ -87,7 +87,7 @@ never published). Anything that asks for a new video is the create flow, however
 5. **The Picks block**, once, the user's window to redirect:
 
 ```markdown
-**Motion Kit · v1.6.0**
+**Motion Kit · v1.7.0**
 - **Story** · <one sentence>
 - **Concept** · <the thing, and what happens to it> · <drawn, interface or stage; if 3D, what the drawn route could not show>
 - **Format** · <first format and size> at 30 fps, <N> s, <other formats and versions>
@@ -109,7 +109,7 @@ never published). Anything that asks for a new video is the create flow, however
    3. **Review cut.** `npm run review <id>`, then `npm run check <id>` (can it be read), `npm run jumps <id>`, `npm run energy <id>` (rhythm) and `npm run cuts <id>` (both sides of every cut, to look at).
 7. **Review** (`review.md`). Run the full checklist: contact sheet beside the reference's, a strip of every transition, the invented-number
    list, and two fresh-context reviewers given the brief in `review.md`. Fix what they find. The second pass reviews a new render.
-8. **Sound is not part of the film.** It is delivered silent. If the user wants music, effects or a voice, they are made outside the skill, with a tool such as ElevenLabs or a track of theirs, and joined with `npm run sound` (`sound.md`).
+8. **Sound is not part of the film.** It is delivered silent. If the user wants music, effects or a voice, they are made outside the skill, with a tool such as ElevenLabs or tracks of theirs, then chosen, placed and levelled with `scripts/mix.py` and joined with `npm run sound` (`sound.md`: read it before generating anything).
 9. **Master and hand-off.** The other formats and versions (`campaign.md`), then `npm run master <id>` (scale 2). Tell the user: file paths, length, the story sentence, which reference devices
    carry each act, what the reviews changed, every invented number left, and anything not verified.
 

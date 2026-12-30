@@ -84,6 +84,7 @@ npm run energy <id>          # rhythm against LIKE (or --like <entry>)
 npm run x <id>               # 1080 px downscale of the master for posting, in the film's own shape
 npm test                     # the kit's and the checks' own tests
 npm run master <id>          # scale 2, CRF 10, BT.709, silent -> out/<id>/master.mp4
+python3 scripts/mix.py takes audio/*.mp3   # measures sounds made elsewhere; the mix is a short script per film (sound.md)
 npm run sound <id> -- a.wav  # joins a track made elsewhere to the finished film (sound.md)
 npm run typecheck
 ```
@@ -93,7 +94,7 @@ Iterate on stills of a few frames; render the video only to review motion.
 **Long commands go to the background.** With no graphics card a 21 s drawn film takes about 2.5 min for `review` and 11 min for `master`, a 3D finish half an hour or more: longer than many agents let one command run. Start them in the background, read the log, and wait for the "wrote …" line. `check`, `jumps`, `stray` and
 `review` of one film run one after the other ("A farm is already running" means the last one has not finished).
 
-**A new machine**: `python3 -c "import numpy, scipy, PIL, cv2"` before the first Python tool (`ink.py`, `trace.py`, `scripts/study`); if it fails, `pip install -r <skill>/scripts/study/requirements.txt` in a virtual environment.
+**A new machine**: `python3 -c "import numpy, scipy, PIL, cv2"` before the first Python tool (`ink.py`, `trace.py`, `mix.py`, `scripts/study`); if it fails, `pip install -r <skill>/scripts/study/requirements.txt` in a virtual environment.
 
 ## Traps (each one cost a measurable error in the clone)
 
@@ -125,4 +126,4 @@ queues in the system temp folder), 3 browser tabs; Python under `nice`, at most 
 
 ## Sound
 
-Films are silent. When the user wants sound it is made outside the skill and joined with `npm run sound`: `sound.md`.
+Films are silent. When the user wants sound it is made outside the skill, mixed with `scripts/mix.py` and joined with `npm run sound`: `sound.md`.

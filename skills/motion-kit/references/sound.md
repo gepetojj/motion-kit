@@ -1,21 +1,79 @@
 # Sound: made outside the skill
 
-Films from this skill are **silent**, and complete that way: the story, the claims and the end read with no sound (that is also how most feeds show them). The skill makes no music, effects or voice. Deliver the silent film first, always.
+Films from this skill are **silent**, and complete that way: the story, the claims and the end read with no sound (that is also how most feeds show them). Deliver the silent film first, always.
 
-Sound is a separate job for tools made for it, when the user wants it. Offer it once, in one line, at the hand-off.
+Sound is a separate job, when the user wants it. Offer it once, in one line, at the hand-off. The skill generates no music, effects or voice. What it has is the way to choose, place and level sounds that come from elsewhere: `scripts/mix.py`.
+The method below made the first soundtrack that the author of this skill scored 10 out of 10. Tracks synthesised in code, tried for ten films, were always the weak part: never use them as a stand-in.
 
-1. **Where from.** In this order: a track, voice or sound library the user already has; a generator you or the user can reach (ElevenLabs for music, effects and voice, or another); a licensed library. Check what tools and connectors this session has before saying that it cannot be done. A paid generation needs the user's yes, with the cost.
-   Never synthesise music in code as a stand-in: it was tried for ten films and was always the weak part.
-2. **Write the sound brief from `src/<id>/timing.ts`**, so the sound follows the picture:
+**The picture is approved first**, and is never rendered or cut again to suit a track without the user's word.
 
-| Part | What to give |
+## 1. Where from
+
+In this order: a track, voice or sound library the user already has; a generator you or the user can reach (ElevenLabs or another); a licensed library. Check the tools and connectors of this session before saying that it cannot be done.
+A paid generation needs the user's yes, with the cost (a 40 s film took about 2,600 ElevenLabs credits: four takes of music and two of each effect).
+With no generator the steps are the same: two or three candidate tracks from a library, single recorded effects, then § 3 onwards.
+
+## 2. The brief, from `src/<id>/timing.ts`
+
+Seconds are `frame / FPS`. Write the list first:
+
+| Part | What to decide |
 |-|-|
-| Film | length in seconds, what happens, the feeling at the start and at the end, the brand in three words, what it must not sound like |
-| Music | tempo (when the cuts sit on a grid: `60 × fps / frames between beats`), where it is quiet, the second where it opens, the second of the end card and how long it rings |
-| Effects | five to eight moments at most: second, what is seen, what it is made of ("pencil on paper, close"), how loud beside the music |
-| Voice | only when the brief has one: the exact words, language, the seconds they fit in. It never reads out what is on screen |
+| Film | the feeling at the start and at the end, the brand in three words, what it must not sound like |
+| Music | tempo, where it is quiet, **the one second where it opens** (the turn of the film), a place where it steps back (a calm scene), the second of the last hit and how long it rings |
+| Effects | what the eye sees touch, land, open or leave. Each is one physical thing ("felt marker on paper"), with its frame. Small things that repeat (keys, clicks) are quiet; two or three moments are large. Nothing for a move that no one would hear |
+| Voice | only when the brief has one: exact words, language, the seconds they fit in. It never reads out what is on screen |
 
-   Seconds are `frame / FPS`. A film is not cut again to suit a track without the user's word.
-3. **Join them.** Mix music, effects and voice into one file, starting at the film's first frame. Then `npm run sound <id> -- track.wav`: it levels the track to −14 LUFS under −1.5 dBTP, copies the picture untouched, and writes `master-sound.mp4` beside the silent master.
-4. **Somebody listens.** You can measure a level, not a melody. Ask the user to hear it before it goes anywhere, and never say that it sounds good.
-5. **Rights.** Paid media needs a licence that covers it, for a generated track too (it depends on the user's plan with that service). Ask, and write down the source of each sound.
+**Tempo.** With cuts on a grid it is `60 × fps / frames between beats`. Otherwise try 80 to 130 bpm and take the one whose bars (`240 / bpm` seconds each) fall nearest to the turn and to the last hit.
+
+**Prompts for music.** Describe sound, never the picture: tempo, style, three or four named instruments, production, then the shape in seconds, and "no vocals". A little longer than the film. Two styles, two takes of each. For example:
+> Playful minimal electronic funk at 95 BPM, crisp modern production: dry finger snaps, plucky upright bass and a muted staccato Rhodes riff, sparse for the first 9 seconds, then the full groove drops in. Ends on one clean final chord. No vocals.
+
+Expect the tempo and perhaps the first drop to be obeyed; a break or an ending at a given second usually is not. Those are made in the mix (§ 4), so do not spend takes on them.
+
+**Prompts for effects.** One sound per generation, 0.5 to 1.5 s, two takes: the object, the material, how it ends, "close-mic, dry". *Single soft key press, creamy thock, close-mic, dry.* *Short airy whoosh, rising, then stops clean.* *Small glass bell, one strike, close-mic.* Two sounds in one prompt blur together.
+
+## 3. Choose by measuring
+
+```bash
+python3 scripts/mix.py takes audio/*.mp3 --bpm 95 --cuts 10.1,30.3
+```
+
+For music: tempo, `first` (the second of beat 1), the level of every bar in all, bass and treble, and how far each named cut is from a beat. Take the one that **opens by itself on the turn** (a jump in the bass column) and whose bars fall on the cuts, within about 40 ms. If the turn sits a beat away, start the track later or earlier.
+For effects: the loud moment inside each file. It is never at 0, and it is what has to land on the frame.
+`first` is a measurement, not an ear: where the output says that beat 1 is not clear, compare it with the bar where the bass comes in.
+
+## 4. Mix
+
+One script per film, `src/<id>/mix.py`, run from the template's folder with `python3 src/<id>/mix.py`:
+
+```python
+import sys; sys.path.insert(0, 'scripts')
+from mix import Mix
+m = Mix(seconds=40, fps=30)
+m.music('audio/music2.mp3', bpm=95, first=0.01)
+m.jump(m.bar(14), m.bar(15))                        # cut on a bar line, to the track's own ending
+m.muffle(27.7, m.bar(12))                           # the calm scene: the music goes behind a wall and opens on the beat
+m.gain([(0, 1.5), (9.9, 1.5), (10.05, 1)])          # the quiet start a little up; the drop must still hit
+m.ring(m.bar(15))                                   # the last hit rings into a small room
+for i in range(6): m.fx(f'audio/key{1 + i % 2}.mp3', frame=358 + 3 * i, db=[-13, -15, -12.5, -15, -13.5, -14][i], rate=[1, 1.07, .95, 1.03, 1.1, .98][i], lo=140)
+m.fx('audio/click1.mp3', frame=443, db=-9, duck=2)
+m.fx('audio/whoosh1.mp3', frame=288, db=-9, rate=.8, lo=350)
+m.save('audio/mix.wav')
+```
+
+- **The loud moment lands on the frame** where the thing touches, not where it starts to move (`fx` does it; `on=` when the moment is another one). A whoosh peaks where the move is fastest.
+- **Nothing repeats exactly.** Two takes in turn, `rate` within ±10%, level within ±2 dB, `pan` a little to the side where it happens.
+- **Sounds with a pitch belong to the music.** Tune bells and chimes to notes of its key with `rate = wanted Hz / measured Hz`, rising with each one when the film counts up.
+- **The music steps back 2 or 3 dB** (`duck`) under clicks and landings, no more, or it pumps.
+- **A slowed sound sinks.** Below about 120 Hz a phone plays nothing: `lo=300` on slowed whooshes.
+- **Silence is an effect too**: the muffled scene is what makes the opening after it feel large.
+- A voice goes in like an effect (`on=0`, `duck` does not hold for a sentence: lower the music there with `gain`, 6 to 9 dB).
+
+`save` prints, for each effect, how far it stands over the music in its best octave: aim at 5 dB or more, raise or filter what it marks, and lower what is above 20 when it is not one of the large moments. It also gives the loss in mono (phones), and writes the music and the effects alone beside the mix.
+
+## 5. Join and hand over
+
+1. `npm run sound <id> -- audio/mix.wav`: levels to −14 LUFS under −1.5 dBTP, copies the picture untouched, writes `master-sound.mp4` beside the silent master. Keep both.
+2. **Somebody listens.** You can measure a level, not a melody. Say plainly that it was measured and not heard, ask the user to listen before it goes anywhere, and never say that it sounds good. Offer the second-best take of the music as the first thing to change.
+3. **Rights.** Paid media needs a licence that covers it, for a generated track too (it depends on the user's plan with that service). Ask, and write down the source of each sound.
