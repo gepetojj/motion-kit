@@ -6,9 +6,12 @@ It gives a coding agent what it usually lacks for this work: a director's method
 
 ## Samples
 
-Made by an agent with this skill, rendered in Remotion, all silent. Click one to watch the whole film.
+Made by an agent with this skill and rendered in Remotion. Click one to watch the whole film. The first has sound, made with ElevenLabs and placed with the skill's own mixing tool; the others are silent.
 
 <table>
+<tr>
+<td colspan="2" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/spark-malu.mp4"><img src="samples/spark-malu.webp" alt="Spark CRM: Malu" width="100%"></a><br><b>Spark CRM: Malu.</b> The product draws each agent's face from its name, so typing "Malu" letter by letter brings her to life. Drawn, with one shot in 3D. <b>With sound.</b> 16:9, 46 s</td>
+</tr>
 <tr>
 <td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/leafmark.mp4"><img src="samples/leafmark.webp" alt="Leafmark" width="100%"></a><br><b>Leafmark.</b> An app that keeps the lines you underline in paper books. One pencil line is the whole film. Drawn, no 3D. 16:9, 21 s</td>
 <td width="50%" valign="top"><a href="https://cdn.jsdelivr.net/gh/gepetojj/motion-kit@main/samples/domino.mp4"><img src="samples/domino.webp" alt="Farol" width="100%"></a><br><b>Farol.</b> Monitoring that finds the fault before the customer complains: dominoes in the light of a lighthouse. 3D. 16:9, 15 s</td>
@@ -23,7 +26,7 @@ Made by an agent with this skill, rendered in Remotion, all silent. Click one to
 </tr>
 </table>
 
-Leafmark, Farol, Compasso and Serra Alta are fictional brands. The source of every film is in [`evals/films`](skills/motion-kit/evals/films).
+Leafmark, Farol, Compasso and Serra Alta are fictional brands. The source of the six silent films is in [`evals/films`](skills/motion-kit/evals/films).
 
 ## Install
 
