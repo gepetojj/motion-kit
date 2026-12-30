@@ -1,0 +1,9 @@
+---
+import type { Textos } from "../i18n/pt";
+interface Props { t: Textos; texto: string; rotulo?: string }
+const { t, texto, rotulo } = Astro.props;
+---
+<div class="comando">
+  <code tabindex="0" role="region" aria-label={texto}>{texto}</code>
+  <button type="button" data-copia={texto} aria-label={rotulo ?? `${t.copiar}: ${texto}`} data-ok={t.copiado} data-falha={t.falhou}>{t.copiar}</button>
+</div>

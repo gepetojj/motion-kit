@@ -1,0 +1,15 @@
+# Motion Kit
+
+> A free agent skill that makes original motion graphics films (launch films, feature demos, promos, teasers, loops) in Remotion, from a brief to the finished file. For Claude Code, Codex, Cursor and the other agents supported by the skills CLI.
+
+Install: `npx skills add gepetojj/motion-kit` (add `-g` for every project). As a Claude Code plugin: `/plugin marketplace add gepetojj/motion-kit`, then `/plugin install motion-kit@motion-kit`.
+
+- The agent asks one round of questions, shows three concepts as real stills, builds the one you choose, reviews it frame by frame and hands over the files.
+- Motion values come from nine launch films measured frame by frame. Those films are not included.
+- Films are silent. They can be drawn, an interface up close, or a 3D stage; 3D is never the default.
+- Needs Node.js 22.6 or newer, ffmpeg, and Python 3 with numpy, scipy, Pillow and OpenCV for the study and review tools. No graphics card is needed.
+- Use is free, personal or commercial, and the videos are yours. The licence is the project's own (Motion Kit License 1.0). Remotion has a separate licence.
+
+- [Português](https://motionkit.gepetojj.com/)
+- [English](https://motionkit.gepetojj.com/en/)
+- [Source](https://github.com/gepetojj/motion-kit)
