@@ -3,14 +3,14 @@
 Films from this skill are **silent**, and complete that way: the story, the claims and the end read with no sound (that is also how most feeds show them). Deliver the silent film first, always.
 
 Sound is a separate job, when the user wants it. Offer it once, in one line, at the hand-off. The skill generates no music, effects or voice. What it has is the way to choose, place and level sounds that come from elsewhere: `scripts/mix.py`.
-The method below made the first soundtrack that the author of this skill scored 10 out of 10. Tracks synthesised in code, tried for ten films, were always the weak part: never use them as a stand-in.
+The method below made the two soundtracks that the author of this skill scored 10 out of 10. Tracks synthesised in code, tried for ten films, were always the weak part: never use them as a stand-in.
 
 **The picture is approved first**, and is never rendered or cut again to suit a track without the user's word.
 
 ## 1. Where from
 
 In this order: a track, voice or sound library the user already has; a generator you or the user can reach (ElevenLabs or another); a licensed library. Check the tools and connectors of this session before saying that it cannot be done.
-A paid generation needs the user's yes, with the cost (a 40 s film took about 2,600 ElevenLabs credits: four takes of music and two of each effect).
+A paid generation needs the user's yes, with the cost (four takes of music and two of each effect: about 2,600 ElevenLabs credits for a film of 40 s, 3,100 for one of 46 s. Music costs by the second).
 With no generator the steps are the same: two or three candidate tracks from a library, single recorded effects, then § 3 onwards.
 
 ## 2. The brief, from `src/<id>/timing.ts`
@@ -35,13 +35,15 @@ Expect the tempo and perhaps the first drop to be obeyed; a break or an ending a
 
 ## 3. Choose by measuring
 
+`mix.py` needs numpy and scipy, which the template does not install: `python3 -m venv .venv && .venv/bin/pip install numpy scipy`, then `.venv/bin/python` in place of `python3` below.
+
 ```bash
 python3 scripts/mix.py takes audio/*.mp3 --bpm 95 --cuts 10.1,30.3
 ```
 
 For music: tempo, `first` (the second of beat 1), the level of every bar in all, bass and treble, and how far each named cut is from a beat. Take the one that **opens by itself on the turn** (a jump in the bass column) and whose bars fall on the cuts, within about 40 ms. If the turn sits a beat away, start the track later or earlier.
 For effects: the loud moment inside each file. It is never at 0, and it is what has to land on the frame.
-`first` is a measurement, not an ear: where the output says that beat 1 is not clear, compare it with the bar where the bass comes in.
+`first` is a measurement, not an ear. A hi-hat between the beats can sound louder than the beat, so it follows the low drum; where the output says **syncopated** or **not clear**, compare `first` with the second where the bass comes in: the drop is nearly always beat 1. Half a beat wrong and every cut on the grid is wrong.
 
 ## 4. Mix
 
@@ -62,6 +64,8 @@ m.fx('audio/whoosh1.mp3', frame=288, db=-9, rate=.8, lo=350)
 m.save('audio/mix.wav')
 ```
 
+- **The opening of the track is too long**: `music(..., start=4)` leaves out its first 4 s, so that it opens on the turn. Bar 0 is then the first bar after the start.
+- **The track is too short**: `m.repeat(m.bar(12), m.bar(16))` plays four bars once more, and `times=2` twice. Repeat 4 or 8 bars, never an odd number, and hide the seam inside a `muffle`. `jump` can be used as often as needed, in the order of the film; both come before `gain`, `muffle` and `ring`.
 - **The loud moment lands on the frame** where the thing touches, not where it starts to move (`fx` does it; `on=` when the moment is another one). A whoosh peaks where the move is fastest.
 - **Nothing repeats exactly.** Two takes in turn, `rate` within ±10%, level within ±2 dB, `pan` a little to the side where it happens.
 - **Sounds with a pitch belong to the music.** Tune bells and chimes to notes of its key with `rate = wanted Hz / measured Hz`, rising with each one when the film counts up.
@@ -70,7 +74,7 @@ m.save('audio/mix.wav')
 - **Silence is an effect too**: the muffled scene is what makes the opening after it feel large.
 - A voice goes in like an effect (`on=0`, `duck` does not hold for a sentence: lower the music there with `gain`, 6 to 9 dB).
 
-`save` prints, for each effect, how far it stands over the music in its best octave: aim at 5 dB or more, raise or filter what it marks, and lower what is above 20 when it is not one of the large moments. It also gives the loss in mono (phones), and writes the music and the effects alone beside the mix.
+`save` prints, for each effect, how far it stands over the music in its best octave: aim at 5 dB or more, raise or filter what it marks, and lower what is above 20 when it is not one of the large moments. Say `small=True` for a sound that only supports another one or falls together with the kick (the third landing of a crowd): the report counts it and does not ask for it to be heard alone. A sound that tells the story (the click, the letter, the yes) is never small. It also gives the loss in mono (phones), and writes the music and the effects alone beside the mix.
 
 ## 5. Join and hand over
 

@@ -69,6 +69,8 @@ A loop for a real login screen (v1.5.2, 20 s, one take): "very good"; the look s
 `leafmark` scored **9** for its picture, "very good". One coral line is the film: it underlines, is photographed, waits on a shelf, is found, and becomes the ground the name stands on. It is the only example that is complete here, name at the end included, and it runs as it is: copy its two `fonts/*.woff2` to `public/fonts/`.
 A film for a real pen, the same day, 38 s, all drawn: **9** too. That is the physical product told without 3D. v1.6.0 answers both: `check` waits for the fonts, § A thing that is sold, drawn, and § Endings to look at in `drawn.md`, `tour`, crops that look where the drawing is, silent films with sound made outside (`references/sound.md`): in both, the synthesised music was bad.
 
+A second film for Spark Agent (v1.7.0, 46 s, drawn, one shot in 3D, with music and effects): **10**, picture and sound together. The product gives each agent a face made from its name, and the film is that rule: "Malu" typed letter by letter, a new body at each letter. It is the first sample in the repository's README. v1.8.0 answers its notes: `Through`, `insert.tsx`, `data-skim`, a beat that follows the drum and not the hi-hat, `start`, `repeat` and `small` in `mix.py`, checks that accept the id of a 60 fps version.
+
 **Next proof wanted**: a loop made from start to finish with `loop.md`.
 
 **Pass**: `check` with no fail, `jumps` 0, `energy` ok; someone who sees only the sheet can say what the object is and what happens to it; no two films

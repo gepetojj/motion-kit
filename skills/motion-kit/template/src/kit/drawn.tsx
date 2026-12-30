@@ -2,7 +2,8 @@
 import type {CSSProperties, ReactNode} from 'react';
 import {clamp, frameOn, IO, rand, camCss, whole} from './core';
 import type {Ease} from './core';
-import {flight, travel} from './drawing';
+import {coverOf, flight, pathOf, travel} from './drawing';
+import type {P} from './drawing';
 
 /** The camera over a drawing: `s` px of picture for each px of the drawing, with the drawing's point (x, y) at the centre of a w × h picture. */
 export const viewOf = (s: number, x: number, y: number, w: number, h: number) => ({s, css: camCss(frameOn(s, x, y, w / 2, h / 2))});
@@ -23,6 +24,16 @@ export function TwoSides<S extends {ground: string}>({path, sides, children}: {p
   return <><div style={{position: 'absolute', inset: 0, background: sides[0].ground}}>{children(sides[0])}</div>
     <div style={{position: 'absolute', inset: 0, background: sides[1].ground, clipPath: `path("${path}")`}}>{children(sides[1])}</div></>;
 }
+
+/**
+ * The next scene is born inside a shape of this one: `outline` (drawn around 0, 0, in any unit) grows from where it stands, (x, y) in px of the picture, until it covers everything. `from` is its scale on frame `at`, the size
+ * it already has there, so that the thing on screen itself opens. A rim of `rim` colour runs ahead by three frames. Draw the old scene below until at + dur. It stays centred, so give it a shape that holds its own middle.
+ */
+export const Through = ({f, at, dur = 17, outline, x, y, from = 0, turn = 0, rim, w, h, children}: {f: number; at: number; dur?: number; outline: P; x: number; y: number; from?: number; turn?: number; rim?: string; w: number; h: number; children: ReactNode}) => {
+  if (f < at) return null; if (f >= at + dur + 3) return <>{children}</>;
+  const full = coverOf(outline, x, y, w, h) * 1.02, a = Math.max(from, full * 0.002), shape = (late: number) => {const u = clamp((f - at - late) / dur), s = a * (full / a) ** (u * u * (3 - 2 * u)) * (late && f - at < late ? 0.0001 : 1), r = (turn * Math.PI / 180) * u; return pathOf(outline.map(([p, q]): [number, number] => [x + s * (p * Math.cos(r) - q * Math.sin(r)), y + s * (p * Math.sin(r) + q * Math.cos(r))]));};
+  return <>{rim && <svg width={w} height={h} style={{position: 'absolute', inset: 0}}><path d={shape(0)} fill={rim}/></svg>}<div style={{position: 'absolute', inset: 0, clipPath: `path("${shape(rim ? 3 : 0)}")`}}>{children}</div></>;
+};
 
 /** Focus by distance from what is read: sharp up to `clear` px of the drawing, then softer until `far`, where the blur is `max` px of the picture (`s`: the camera's scale). Undefined when sharp, so type stays crisp. */
 export const focusBlur = (distance: number, clear: number, far: number, max: number, s = 1): CSSProperties['filter'] => {const b = (max * clamp((distance - clear) / (far - clear))) / s; return b * s < 0.3 ? undefined : `blur(${b.toFixed(2)}px)`;};

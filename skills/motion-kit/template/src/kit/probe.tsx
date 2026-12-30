@@ -3,8 +3,8 @@
 // of every text node, after cameras and transforms. The pixels (contrast) are read from the frame itself by scripts/check.mjs.
 //
 // Components name what belongs together: `data-line` on a sentence set word by word, `data-id` on a text that changes (typing).
-// Two attributes let a film state an intention: `data-bleed` on text meant to be cut by the frame (a giant word), and `data-decor` on
-// text that is not meant to be read (a texture, a ghost, an echo).
+// Three attributes let a film state an intention: `data-bleed` on text meant to be cut by the frame (a giant word), `data-decor` on text that is
+// not meant to be read (a texture, a ghost, an echo), and `data-skim` on text that is seen as one of many (six messages that pour in).
 import {useLayoutEffect, useState} from 'react';
 import type {ComponentType} from 'react';
 import {continueRender, delayRender, getInputProps, useCurrentFrame} from 'remotion';
@@ -13,7 +13,7 @@ import type {Told} from './lens';
 
 let woke = false; // this page has drawn its first frame
 
-type Box = {text: string; x: number; y: number; w: number; h: number; bleed: boolean; id?: string; line?: string};
+type Box = {text: string; x: number; y: number; w: number; h: number; bleed: boolean; skim?: boolean; id?: string; line?: string};
 
 /** The largest sentence a word belongs to (a headline's lines are one thing to read). */
 function outermost(el: HTMLElement) {
@@ -30,7 +30,7 @@ function read(root: HTMLElement): Box[] {
     r.selectNodeContents(n);
     const b = r.getBoundingClientRect();
     if (b.width < 1 || b.height < 1) continue;
-    out.push({text, x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), bleed: Boolean(el.closest('[data-bleed]')),
+    out.push({text, x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), bleed: Boolean(el.closest('[data-bleed]')), ...(el.closest('[data-skim]') ? {skim: true} : {}),
       id: el.closest<HTMLElement>('[data-id]')?.dataset.id, line: outermost(el)});
   }
   return out;

@@ -18,7 +18,7 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {ensureBrowser, openBrowser, renderFrames, renderStill, selectComposition} from '@remotion/renderer';
 import {differ, grey, H as GH, suspects, W as GW} from './stray.mjs';
-import {atGate, barFor, judgeLook, kindOf, readLook, stillsOf, unread, uses3d} from './look.mjs';
+import {atGate, barFor, homeOf, judgeLook, kindOf, readLook, stillsOf, unread, uses3d} from './look.mjs';
 import {busiest} from './crop.mjs';
 
 const s = (d) => ({type: 'string', default: d}), b = {type: 'boolean', default: false};
@@ -27,7 +27,7 @@ if (!['film', 'review', 'peek', 'gate', 'routes', 'check', 'stray'].includes(mod
 const root = path.resolve(import.meta.dirname, '..'), out = path.join(root, 'out', id), review = mode === 'review', stills = ['peek', 'gate', 'routes'].includes(mode), step = Number(v.step);
 const samples = Number(v.samples || (mode === 'peek' || mode === 'routes' ? 6 : mode === 'gate' ? 16 : 24)), res = Number(v.res || (mode === 'peek' || mode === 'routes' ? 0.4 : 0.6)), finish = mode === 'film' && step === 1 && samples >= 16;
 // a drawn film has no samples and no canvas to make smaller: a draft of it is a smaller picture
-const code = path.join(root, 'src', id), has3d = uses3d(code);
+const code = homeOf(root, id), has3d = uses3d(code);
 let scale = mode === 'film' && !finish && !has3d ? res : 1;
 if (mode === 'routes' && v.stills.length < 2) {console.error('Compare two routes or more, two stills each: npm run routes <id> -- --stills a:12,60 --stills c:20,70. Each route is a composition, <id>-a and <id>-c; the film itself is one with a line: export const FILM_A = {...FILM, id: "<id>-a"}'); process.exit(1);}
 if (stills && mode !== 'routes' && !v.frames) {console.error('Name the frames: --frames 20,90,140'); process.exit(1);}

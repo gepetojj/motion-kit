@@ -89,5 +89,10 @@ export const rounded = (p: P, r: number, per = 12): [number, number][] => p.flat
   const to = (q: readonly [number, number]) => {const l = Math.hypot(q[0] - c[0], q[1] - c[1]); return [c[0] + ((q[0] - c[0]) * r) / l, c[1] + ((q[1] - c[1]) * r) / l];}, s = to(p[(i + p.length - 1) % p.length]), e = to(p[(i + 1) % p.length]);
   return Array.from({length: per + 1}, (_, k): [number, number] => {const t = k / per, u = 1 - t; return [u * u * s[0] + 2 * u * t * c[0] + t * t * e[0], u * u * s[1] + 2 * u * t * c[1] + t * t * e[1]];});
 });
+/** How large an outline drawn around (0, 0) must be, set down at (x, y), to cover a w × h picture: its nearest point to the centre has to pass the farthest corner. */
+export const coverOf = (p: P, x: number, y: number, w: number, h: number) => {
+  const ring = [...p, p[0]], near = Math.min(...ring.slice(1).map((b, i) => {const a = ring[i], dx = b[0] - a[0], dy = b[1] - a[1], u = clamp(-(a[0] * dx + a[1] * dy) / (dx * dx + dy * dy || 1)); return Math.hypot(a[0] + u * dx, a[1] + u * dy);}));
+  return Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) / near;
+};
 /** Outlines as one SVG path, at any scale (a shape in units of 1 gets more decimals than one in px); draw it with fillRule="evenodd" and a hole stays a hole. */
 export const pathOf = (...p: P[]) => {const b = boxOf(p.flat()), n = Math.max(2, Math.min(8, 5 - Math.floor(Math.log10(Math.max(b.w, b.h, 1e-3))))); return p.map((c) => `M${c.map(([x, y]) => `${x.toFixed(n)} ${y.toFixed(n)}`).join('L')}Z`).join('');};

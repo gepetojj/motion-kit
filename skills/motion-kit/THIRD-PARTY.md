@@ -29,6 +29,6 @@ part in this project. `resynth.jpg` and `resynth/` are the author's own reconstr
 ## Brands in the example films
 
 `evals/films/kahoot`, `wise` and `havaianas` are independent exercises, not commissioned, sponsored, endorsed or approved by Kahoot!, Wise or Alpargatas (Havaianas). The names, trademarks and products are theirs, and are used only to say what the exercise was about. Their logos and typefaces are not bundled, and the shots that
-showed a logo are blanked in the contact sheets. `spark` and `pix` show Spark CRM, a product of the author; Nuvemshop, Google Agenda and Asaas appear there by name only, as services it connects to.
+showed a logo are blanked in the contact sheets. `spark` and `pix` show Spark CRM, a product of the author; Nuvemshop, Google Agenda and Asaas appear there by name only, as services it connects to. The sample film `spark-malu` in the repository shows the logos of services that the product connects to (WhatsApp, Instagram, Messenger, Meta, Google Calendar, Nuvemshop, Asaas); they belong to their owners, who have no part in this project.
 
 If you own something here and want it changed or removed, open an issue at <https://github.com/gepetojj/motion-kit/issues>.

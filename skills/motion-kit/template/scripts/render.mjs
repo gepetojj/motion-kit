@@ -19,7 +19,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {bundle} from '@remotion/bundler';
 import {onVideo} from './steps.mjs';
-import {readLook} from './look.mjs';
+import {homeOf, readLook, uses3d} from './look.mjs';
 import {ensureBrowser, renderFrames, renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
 const [mode, id] = process.argv.slice(2);
@@ -31,6 +31,7 @@ if (!MODES.includes(mode) || !id) {
 const root = process.cwd();
 const out = path.join(root, 'out', id);
 fs.mkdirSync(out, {recursive: true});
+if (!fs.existsSync(path.join(root, 'src', id, 'timing.ts'))) {console.error(`no src/${id}/timing.ts: <id> is the film's folder under src/ and its composition id. A second version (60 fps) needs a folder with a timing.ts of its own (references/build.md § Commands)`); process.exit(1);}
 const timing = await import(pathToFileURL(path.join(root, 'src', id, 'timing.ts')).href);
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], {stdio: 'inherit'});
 
@@ -71,10 +72,11 @@ if (mode === 'jumps' || mode === 'energy') {
     // The video's own frame rate, so a second of dead time and the end card's hold mean a second at any fps.
     const fps = String(rate);
     const like = process.argv.indexOf('--like') > 0 ? process.argv[process.argv.indexOf('--like') + 1] : timing.LIKE;
-    const lit = /kit\/lens/.test(fs.readFileSync(path.join(root, 'src', id, 'film.tsx'), 'utf8'));
+    const lit = uses3d(homeOf(root, id));
     const extra = mode === 'energy' ? [...(lit ? ['--lit'] : []), '--fps', fps, '--hold-end', String(Math.round(((timing.HOLD_END ?? planned) * rate) / planned)), ...(like ? ['--like', like] : [])] : cuts ? ['--scripted', cuts] : [];
     execFileSync('node', [script, video, ...extra], {stdio: 'inherit'});
-  } catch {
+  } catch (e) {
+    if (e.status == null) console.error(`${mode} ${id}: ${e.message}`); // the check itself has already said what it found
     process.exit(1);
   }
   process.exit(0);

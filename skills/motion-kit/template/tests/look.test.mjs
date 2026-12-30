@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atGate, barFor, judgeLook, kindOf, unread} from '../scripts/look.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {atGate, barFor, homeOf, judgeLook, kindOf, unread, uses3d} from '../scripts/look.mjs';
 const good = `## World
 | Thing | Made of | What it does | Carries words |
 |-|-|-|-|
@@ -155,4 +158,10 @@ test('a loop has no macro, no end and no three distances, but says its place and
   assert.ok(judgeLook(good.replace(/\| 2 \| macro.*\n/, '')).some((x) => /macro/.test(x)));
   const left = judgeLook(loop).filter((x) => /^(Shots|Loop)|the end|the seam/.test(x)); assert.deepEqual(left, []);
   assert.match(judgeLook(loop.replace(/Place: .*/, '')).join(), /Place/); assert.match(judgeLook(loop.replace(/- the seam: .*/, '- the seam: ')).join(), /the seam/);
+});
+test('a 60 fps version with only a timing.ts belongs to the film whose timing it reads', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-home-')), put = (f, t) => {fs.mkdirSync(path.dirname(path.join(root, f)), {recursive: true}); fs.writeFileSync(path.join(root, f), t);};
+  put('src/a/film.tsx', "import {cam} from '../kit/drawn';"); put('src/a/timing.ts', 'export const FPS = 30;'); put('src/a60/timing.ts', "import * as A from '../a/timing.ts';"); put('src/b/timing.ts', 'export const FPS = 30;');
+  assert.equal(homeOf(root, 'a60'), path.join(root, 'src', 'a')); assert.equal(homeOf(root, 'a'), path.join(root, 'src', 'a')); assert.equal(homeOf(root, 'b'), path.join(root, 'src', 'b')); assert.equal(uses3d(homeOf(root, 'a60')), false);
+  fs.rmSync(root, {recursive: true, force: true});
 });

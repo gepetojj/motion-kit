@@ -69,6 +69,13 @@ const answers = (md) => new Map(section(md, 'Hero').split('\n').map((l) => /^- (
 /** The Hero answers that already stood in the sheet when the first gate image was made (`before`, the sheet of that moment) and are still the same words: they describe a plan, not the picture. */
 export const unread = (md, before) => {const old = answers(before ?? ''), same = [...answers(md)].filter(([k, a]) => old.get(k) === a).map(([k]) => k); return same.length ? [`Hero: written before the gate image existed, and not touched since: ${same.join(', ')}. Open out/<id>/gate.jpg and answer each again with what is in the picture`] : [];};
 
+/** The folder that holds a film: src/<id>, or, for a second version of it (another frame rate, another length) that has only a timing.ts, the film whose timing it reads. */
+export const homeOf = (root, id) => {
+  const dir = path.join(root, 'src', id), t = path.join(dir, 'timing.ts');
+  if (fs.existsSync(path.join(dir, 'film.tsx')) || !fs.existsSync(t)) return dir;
+  const m = /from\s+['"]\.\.\/([^/'"]+)\/timing(?:\.ts)?['"]/.exec(fs.readFileSync(t, 'utf8')); return m ? path.join(root, 'src', m[1]) : dir;
+};
+
 /** Is the film 3D? Only what `film.tsx` really imports counts: a 3D route tried and left in the folder does not make a drawn film a stage. */
 export const uses3d = (dir) => {
   const seen = new Set(), files = (f) => ['', '.ts', '.tsx', '/index.ts', '/index.tsx'].map((e) => f + e).find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
@@ -79,7 +86,8 @@ export const uses3d = (dir) => {
 /** Counts the stills `npm run routes` left for a route. */
 export const stillsOf = (root, id) => (r) => {const dir = path.join(root, 'out', id, 'routes'), k = String(r).trim().toLowerCase(); return k && fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.startsWith(`${k}-`) && f.endsWith('.png')).length : 0;};
 export const readLook = (root, id) => {
-  const file = path.join(root, 'src', id, 'look.md'), sheet = path.join(root, 'out', id, 'gate.jpg'), out = [];
+  const home = homeOf(root, id); id = path.basename(home); // a 60 fps version answers with the sheet of its film
+  const file = path.join(home, 'look.md'), sheet = path.join(root, 'out', id, 'gate.jpg'), out = [];
   if (!fs.existsSync(file)) return [`no src/${id}/look.md: copy the sheet of its kind (src/starter2d/look.md drawn, src/starterui/look.md interface under a lens, src/starter3d/look.md objects) and fill it in`];
   if (!fs.existsSync(sheet)) out.push(`no out/${id}/gate.jpg: npm run gate ${id} -- --frames <three frames>`);
   const md = fs.readFileSync(file, 'utf8'), first = path.join(root, 'out', id, 'look-at-first-gate.md');

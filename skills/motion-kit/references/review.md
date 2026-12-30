@@ -74,7 +74,7 @@ Text the camera leaves behind is no failure in `check` once it has been whole on
 is a jump to `jumps`: list a count in `TRANSITIONS` as a range and a colour in `STEPS`, after looking at it.
 
 Every format delivered goes through `check`. A failure is fixed in the film, never by widening the check; text that is meant to be cut or not read
-says so in the markup (`data-bleed`, `data-decor`). `energy` has no universal bar: the studied films differ 20-fold, so a calm film is judged by a
+says so in the markup (`data-bleed`, `data-decor`; `data-skim` for one of many that pour in, 0.5 s each). `energy` has no universal bar: the studied films differ 20-fold, so a calm film is judged by a
 calm reference. Passing means nothing is broken, not that it is good. Shots on a `Plane` with lens blur take 4 to 5 s a frame: draft with
 `aperture={0}`.
 

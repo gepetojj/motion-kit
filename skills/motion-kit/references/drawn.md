@@ -37,6 +37,10 @@ The three proof films that scored 7 to 7.5 were drawn too. They failed for being
 12. **Two colours can be two places.** For a brand that always shows two colours together, `TwoSides` (`kit/drawn.tsx`) draws the world once for each side of a limit; a word or an object changes colour exactly where it crosses. The limit is then an actor: it bends, cuts (`cutBy`), multiplies, tilts. It is for a story about here and there, before and after, mine and yours; without one it is a split screen. Worked example: `evals/films/wise`.
 13. **Something round that rolls** touches the ground with its real edge (`reach`) and turns as far as it travels: `rot = distance / radius`. A coin that slides is a sticker.
 
+14. **The next scene is born inside this one.** `Through` (`kit/drawn.tsx`): the outline of a thing on screen grows until it is the picture, a rim of its colour ahead of it.
+    `<Through f={f} at={180} outline={BODY} x={1150} y={520} from={1} rim="#5a45ff" w={1920} h={1080}><Next/></Through>`: `outline` is drawn around (0, 0), `from` its scale on that frame, so the thing itself opens; leave the old scene below for `dur` frames and list `[180, 200]` in `TRANSITIONS`. It is the film's own shape and has a reason to open
+    (the one who knows, the button that was pressed); a circle from the middle is a slide effect. With another shape or point each time it can carry a whole film; the same one three times is a tic.
+
 Two ways to hold attention, do not mix them (`library/patterns.md`): **light moves over a dark or tinted ground**, or **the ground is flat and exact**, and timing, matched cuts and one colour do the work. They say how it moves, never how it looks: the look is the brand's.
 
 **Rhythm.** Most light references have a still camera. For a light film whose camera travels, `LIKE = 'linear-orbit'` (light paper, always moving); against `notion-calendar-ios` or `dot-assistant` it fails `energy` for being busy.
@@ -51,6 +55,27 @@ A bottle, a pen or a shoe does not need 3D to be the hero. Ask what it *does*: i
 - **It leaves a trace of its use**: the ink goes down as the line gets longer, the box empties, the sole wears. That one value drives the film.
 - **Change the point of view at least once.** Everything seen from straight above for the whole film was what two reviewers out of three disliked. Lay it, stand it, look along it, cut it in half.
 - **If it writes**: keep the strokes in one table with a start and an end frame, and take the line, the tip and the level of ink from it. The kit has no single-line fonts; a public-domain one (Hershey) or strokes drawn by hand will do, with a small turn, size and shift of its own for every letter. Count reading time from when a line is written, not from its first letter.
+
+## One shot in 3D
+
+A drawn film may have one shot in which a thing gains a body, for two to five seconds. It needs a reason a drawing cannot give: it is seen from behind, things pass in front of it and back, it has weight. Write that reason in the sheet; without it, stay flat. Two such shots and it is another film (`stage3d.md`).
+
+`kit/insert.tsx`: `Insert` is a transparent canvas laid over the drawing, so the ground, the type and the grain stay the film's own.
+
+```tsx
+const build = (r) => {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(27, 1, 0.1, 60);
+  daylight(scene, r, {rim: '#ff7ad9', shadow: '#07031a'});        // the lamp above left, as in `lift`; shadows in the darkest ink of the film
+  const toy = new THREE.Mesh(thick(BODY), plastic('#5a45ff')); toy.castShadow = true; scene.add(toy);   // the same outline as on the page before
+  return {scene, camera, at: (f) => {toy.position.y = 1.15; toy.rotation.y = (f - 780) * 0.06; camera.position.set(0, 1.9, 8); camera.lookAt(0, 1, 0);}};
+};
+<Insert build={build} frame={f}/>
+```
+
+- **The same thing, thicker.** Its outline, colours and face are the drawing's. It comes in facing the camera, where the drawing left it, and turns only then; it goes out the same way.
+- **The same colours.** No tone mapping, no glow, no lens blur: brand colours as saturated as on the page. Compare a still before and after the cut; if the body looks grey or washed, change the light, never the colour.
+- **The same time.** It moves by `kit/play.ts` (`jump`, `pop`) and on the same beats as the rest. A small lens (27 degrees) and a camera that barely moves.
+- **Words stay in HTML**, over or under the canvas: `check` reads them. Mount `Insert` only for its shot; for the review it costs about as much as a drawn frame.
 
 ## Endings to look at
 
@@ -70,6 +95,7 @@ The first drawn film scored 10 had 28 of them. What carried it was not that they
 One of the three routes may have them; never all three, and never because the last film did. In the sheet they are a row of `## World` with "Carries words: no", and `carrier` says what they do.
 
 `kit/character.tsx` gives the life and leaves the drawing to you: `Character` takes your outline (`body`), where its face goes, its colour and a pose (`look`, `lid`, `wide`, `mouth`, `duck`, `stretch`, `lean`, `up`), and can turn into another outline (`into`, `u`). `kit/play.ts` moves it.
+- **The product already draws them** (an avatar made from a name, a mascot with a style sheet): do not bend `Character` to look like it. Take the shapes, the colours and the rule from the product's code or brand page, write them as outlines and a few moods in `src/<id>/art.tsx`, and use `kit/play.ts` for the life. Then the rule itself may be the film: a name typed letter by letter that changes the body at every letter was scored 10.
 - **The look first.** Eyes on the thing that matters, before the body moves. A crowd that looks at one place tells the viewer where to look.
 - **Not together.** Each has its own delay, blink and height (`rand(i)`); on a beat they share the pulse and not the frame.
 - **Before and after**: `jump` squashes before the leap and at the landing. Eyes and a small duck are enough most of the time.
@@ -79,6 +105,7 @@ One of the three routes may have them; never all three, and never because the la
 ## Traps
 
 - **Typed text** changes at every letter, and `check` reads each state as a new text. Put `data-id="question"` on the element (`data-line` on a sentence set word by word): it is then one text for its whole life.
+- **Many messages at once** (six questions that pour in within two seconds) are seen, not read through: `data-skim` asks for half a second of each. Only when the point is that they are many; the sentence that tells the story keeps its reading time.
 - **Measuring text**: `if (!useFonts([FACE])) return null;` first. Before that, `measure` sees the fallback face and everything placed after it is wrong.
 - **Words on a canvas** (a hand's writing, `Ink`) are not read by `check` in a drawn film: lay the same words over them in HTML with `color: transparent` and `data-line`, at the same place, for the frames in which they can be read. The contrast is taken from the pixels underneath, so it stays honest.
 - **Strokes**: no group `opacity` over `Marker` or `Pen`, no blur past the edge of an SVG (`build.md` § Traps). Both draw pieces in the wrong place, and the first is seen only by looking.

@@ -5,7 +5,7 @@ license: Motion Kit License 1.0 (free for personal and commercial use, credit wh
 compatibility: Needs Node.js 22.6+, ffmpeg and a Chromium that Remotion can run (downloaded on first render). The study tools need Python 3 with numpy, scipy, pillow and opencv. Made for coding agents with a shell and image viewing.
 metadata:
   author: gepetojj
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Motion Kit
@@ -87,7 +87,7 @@ never published). Anything that asks for a new video is the create flow, however
 5. **The Picks block**, once, the user's window to redirect:
 
 ```markdown
-**Motion Kit · v1.7.0**
+**Motion Kit · v1.8.0**
 - **Story** · <one sentence>
 - **Concept** · <the thing, and what happens to it> · <drawn, interface or stage; if 3D, what the drawn route could not show>
 - **Format** · <first format and size> at 30 fps, <N> s, <other formats and versions>

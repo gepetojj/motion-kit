@@ -32,6 +32,11 @@ test('a sentence shown for less than its reading time fails, counted over the wh
   const line = shown(30, 45, null).map((s) => ({f: s.f, t: s.t.length ? words.map((w, i) => box({text: w, x: 100 + i * 90, w: 80, line: words.join(' ')})) : []}));
   assert.match(judge(line, opts).fails[0], /too fast: "One two three four five six"/);
 });
+test('one of many messages, seen and not read through, needs half a second and still has to be legible', () => {
+  const b = {text: 'Do you have this one in blue, and does it come in a smaller size?'};
+  assert.match(judge(shown(30, 54, box(b)), opts).fails[0], /too fast/); assert.deepEqual(judge(shown(30, 54, box({...b, skim: true})), opts).fails, []);
+  assert.match(judge(shown(30, 36, box({...b, skim: true})), opts).fails[0], /too fast/); assert.match(judge(shown(30, 54, box({...b, skim: true, contrast: 2})), opts).fails[0], /never legible/);
+});
 test('stacked copies of one text (a gradient, one copy per colour) count once', () => {
   const s = shown(0, 60, null).map(({f, t}) => ({f, t: t.length ? [box({contrast: 1.5}), box(), box()] : []}));
   assert.deepEqual(judge(s, opts).fails, []);

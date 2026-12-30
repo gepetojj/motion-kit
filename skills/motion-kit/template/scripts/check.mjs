@@ -5,6 +5,7 @@
 //   FAIL never legible   its best contrast stays under 3:1 (WCAG's floor for large text)
 //   FAIL cut             the frame edge cuts it for over 0.3 s, and it is not whole on screen for its reading time at some other moment (a camera may come close to what has been read; data-bleed: meant to be cut)
 //   FAIL too fast        legible for less than its reading time (0.3 s + 0.2 s a word)
+//                        data-skim (one of many, seen and not read through): 0.5 s is enough
 //   warn out of focus   words in a 3D scene whose blur is never under a twenty-fifth of their height (kit/scenetext.ts: focusOn)
 //   warn vanishes        it was legible, then drops under 2:1 while it stays on screen (a lit word that melts into the ground)
 //   warn outside safe    legible outside the format's safe area (kit/safe.ts), 9:16 only
@@ -42,7 +43,7 @@ export function judge(samples, {W, H, fps, step, safe, part = false}) {
     for (const b of s.t) { const k = b.id ?? `${b.line ?? ''}|${b.text}`, o = now.get(k); if (!o || b.contrast > o.contrast) now.set(k, b); } // copies of one text count once
     for (const [k, b] of now) {
       let r = open.get(k);
-      if (!r) { r = {text: b.text, line: b.line, first: s.f, seen: [], best: 1, cut: [], soft: Infinity, lost: 0, unsafe: 0}; open.set(k, r); runs.push(r); }
+      if (!r) { r = {text: b.text, line: b.line, skim: b.skim, first: s.f, seen: [], best: 1, cut: [], soft: Infinity, lost: 0, unsafe: 0}; open.set(k, r); runs.push(r); }
       if (b.text.length > r.text.length) r.text = b.text;
       r.last = s.f; r.best = Math.max(r.best, b.contrast);
       if (b.contrast >= 3) {
@@ -54,7 +55,7 @@ export function judge(samples, {W, H, fps, step, safe, part = false}) {
     for (const k of [...open.keys()]) if (!now.has(k)) open.delete(k);
   }
   const sec = (n) => (n * step) / fps, fails = [], warns = [], lines = new Map();
-  const need = (t) => 0.3 + 0.2 * t.split(/\s+/).length, from = samples[0]?.f, to = samples.at(-1)?.f, whole = new Map();
+  const need = (t, skim) => (skim ? 0.5 : 0.3 + 0.2 * t.split(/\s+/).length), from = samples[0]?.f, to = samples.at(-1)?.f, whole = new Map();
   // the frames where each sentence is whole: time enough there, and a cut elsewhere is a camera move
   for (const r of runs) {const k = r.line ?? r.text, o = whole.get(k) ?? new Set(), cut = new Set(r.cut); r.seen.forEach((f) => {if (!cut.has(f)) o.add(f);}); whole.set(k, o);}
   const name = (t, a, b) => `"${t.length > 48 ? t.slice(0, 48) + '…' : t}" (frames ${a}-${b})`;
@@ -63,17 +64,17 @@ export function judge(samples, {W, H, fps, step, safe, part = false}) {
     if (part && (r.first === from || r.last === to)) continue; // its beginning or its end lies outside the range
     if (r.best < 3) { fails.push(`never legible: ${q}, best contrast ${r.best.toFixed(1)}:1`); continue; }
     const t = r.line ?? r.text, had = sec(whole.get(t).size);
-    if (sec(r.cut.length) > 0.3 && had < need(t)) fails.push(`cut by the frame: ${q}, from ${r.cut[0]}; whole for ${had.toFixed(1)} s, needs ${need(t).toFixed(1)} s`);
+    if (sec(r.cut.length) > 0.3 && had < need(t, r.skim)) fails.push(`cut by the frame: ${q}, from ${r.cut[0]}; whole for ${had.toFixed(1)} s, needs ${need(t, r.skim).toFixed(1)} s`);
     if (sec(r.lost) > 0.5) warns.push(`vanishes: ${q}, unreadable for its last ${sec(r.lost).toFixed(1)} s`);
     if (r.soft > 0.04 && r.soft < Infinity) warns.push(`out of focus: ${q}, blurred by ${(r.soft * 100).toFixed(0)}% of its height at best; focusOn(words, shot) brings it into focus`);
     if (sec(r.unsafe) > 0.3) warns.push(`outside the safe area: ${q}`);
     // a line is one thing to read: its words' legible frames count together
-    const k = r.line ? `${r.line}|` : `${r.text}|${r.first}`, g = lines.get(k) ?? {text: r.line ?? r.text, first: r.first, last: r.last, seen: new Set()};
+    const k = r.line ? `${r.line}|` : `${r.text}|${r.first}`, g = lines.get(k) ?? {text: r.line ?? r.text, skim: r.skim, first: r.first, last: r.last, seen: new Set()};
     r.seen.forEach((f) => g.seen.add(f)); g.first = Math.min(g.first, r.first); g.last = Math.max(g.last, r.last); lines.set(k, g);
   }
   for (const g of lines.values()) {
     const has = sec(g.seen.size);
-    if (has < need(g.text)) fails.push(`too fast: ${name(g.text, g.first, g.last)}, legible ${has.toFixed(1)} s, needs ${need(g.text).toFixed(1)} s`);
+    if (has < need(g.text, g.skim)) fails.push(`too fast: ${name(g.text, g.first, g.last)}, legible ${has.toFixed(1)} s, needs ${need(g.text, g.skim).toFixed(1)} s`);
   }
   return {fails, warns};
 }

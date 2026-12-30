@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {align, along, bristles, capsule, cutBy, reach, travel, mixP, resample} from '../src/kit/drawing.ts';
+import {align, along, bristles, capsule, coverOf, cutBy, reach, travel, mixP, resample} from '../src/kit/drawing.ts';
 
 const seen = ([z, cx, cy], x, y) => [(x - cx) * z, (y - cy) * z], far = (p) => Math.hypot(...p);
 test('a zoom of ten times closes on its target in a straight line: the target never gets further from the centre', () => {
@@ -52,4 +52,10 @@ test('a flight passes through its places, overshoots none, and does not stop at 
   for (const [f, s, x, y] of pts) flight(f, pts).forEach((v, i) => assert.ok(Math.abs(v - [s, x, y][i]) < 1e-9));
   for (let f = 1; f <= 60; f++) {const [s, x] = flight(f, pts); assert.ok(x >= flight(f - 1, pts)[1] && s <= 2 + 1e-9);}
   assert.ok(flight(31, pts)[1] - flight(29, pts)[1] > 4); assert.deepEqual(flight(99, pts), [1, 300, -50]);
+});
+test('a shape that opens covers every corner, wherever it stands, and is not larger than it must be', () => {
+  const star = Array.from({length: 72}, (_, i) => {const a = i / 72 * Math.PI * 2, r = 40 + 8 * Math.cos(9 * a); return [Math.cos(a) * r, Math.sin(a) * r];});
+  const inside = (p, [x, y]) => p.reduce((c, [ax, ay], i) => {const [bx, by] = p[(i + 1) % p.length]; return (ay > y) !== (by > y) && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !c : c;}, false);
+  for (const [x, y] of [[960, 540], [100, 900], [1900, 20]]) {const k = coverOf(star, x, y, 1920, 1080) * 1.001, big = star.map(([a, b]) => [x + a * k, y + b * k]); for (const c of [[0, 0], [1920, 0], [0, 1080], [1920, 1080]]) assert.ok(inside(big, c), `${x},${y} leaves ${c}`);}
+  assert.ok(Math.abs(coverOf([[-1, -1], [1, -1], [1, 1], [-1, 1]], 50, 50, 100, 100) - Math.hypot(50, 50)) < 1e-9);
 });

@@ -37,4 +37,26 @@ m.fx('click.wav', at=7.65, db=-6, duck=6); m.fx('click.wav', at=8.25, db=-60); p
   assert.ok(Number(out.match(/jump ([\d.e-]+)/)[1]) < 1e-3, out); assert.match(out, /duck -6\.0/); assert.match(out, /long 10\.0/);
   assert.doesNotMatch(out.match(/ 7\.65 s.*/)[0], /under 5/); assert.match(out.match(/ 8\.25 s.*/)[0], /under 5 dB/); assert.match(out, /1 of 2 effects/);
 });
+test('a hi-hat between the beats does not take the place of the beat', {skip}, () => {
+  const out = py(`${make}
+y = np.zeros((20 * SR, 2)); n = np.arange(6000) / SR
+for i in range(39):
+    a = int(.5 * i * SR)
+    if i >= 8: y[a:a + 6000] += (np.sin(2 * np.pi * 60 * n) * np.exp(-n * 40) * .5)[:, None]
+    b = a + SR // 4; y[b:b + 1500] += cut(hit(1500), 'high', 6000) * .6
+save('hats.wav', y); takes(['hats.wav'], 120)`);
+  const first = Number(out.match(/first=([\d.]+)/)[1]); assert.ok(Math.abs(first) < 0.03 || Math.abs(first - 2) < 0.03, out);
+});
+test('start leaves out the beginning, repeat makes it longer, and the steps keep their order', {skip}, () => {
+  const out = py(`${make}
+m = Mix(18, 30); m.music('music.wav', bpm=100, first=2.1, start=4.5); print('bar', m.bar(0))
+m.repeat(m.bar(1), m.bar(2), 2); m.jump(12, 13.2); d = lambda a, b, s: (lambda i, j, k: abs(m.mu[i:i + k] - m.src[j:j + k]).max())(round((a + .02) * SR), round((b + .02) * SR), int(s * SR) - 2000)
+print('same', *(float(v < .02) for v in (d(2.4, 2.4, 2), d(4.8, 2.4, 2), d(7.2, 2.4, 2), d(9.6, 4.8, 2), d(12, 13.2, 2))))
+for bad in (lambda: m.jump(3, 5), lambda: (m.gain([(0, 1)]), m.jump(14, 15))):
+    try: bad(); print('allowed')
+    except SystemExit as e: print('refused')
+m = Mix(6, 30); m.fx('click.wav', at=2, db=-6); m.music('music.wav'); m.fx('click.wav', at=4, db=-60, small=True); m.save('mix.wav')`);
+  assert.match(out, /bar 0\.0/); assert.match(out, /same 1\.0 1\.0 1\.0 1\.0 1\.0/);
+  assert.equal(out.match(/refused/g).length, 2); assert.doesNotMatch(out, /allowed/); assert.match(out, /0 of 2 effects/); assert.match(out, /1 small/);
+});
 test.after(() => fs.rmSync(dir, {recursive: true, force: true}));

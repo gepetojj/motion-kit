@@ -35,7 +35,8 @@ using it; each one names the reference values it defaults to.
 | `morph.tsx` | `ShapeMorph` (a control becomes a card, on any ground) |
 | `lens.tsx` | `Lens` (a three.js scene photographed with real depth of field, soft shadows and motion blur; `stage3d.md`) |
 | `panel.ts` | `card`, `slab`, `face` (interface drawn on a slab), `pool`, `counter`, `pointer`, `pen` (screens as lit objects; `interface.md`) |
-| `drawn.tsx` | `cam`, `tour` (one flight through many places), `viewOf`, `focusBlur`, `lift`, `LightField`, `Grain` (what a drawn film needs to look finished; `drawn.md`) |
+| `drawn.tsx` | `cam`, `tour` (one flight through many places), `viewOf`, `focusBlur`, `lift`, `LightField`, `Grain`, `Through` (the next scene grows out of a shape of this one) (what a drawn film needs to look finished; `drawn.md`) |
+| `insert.tsx` | `Insert`, `daylight`, `plastic`, `thick`: one short 3D shot inside a drawn film (`drawn.md` § One shot in 3D) |
 | `stand.ts` | `stand` (words at a place of the picture inside a 3D scene) |
 | `scenetext.ts` | `focusOn` (the shot, focused on the words), `readScene` (what `npm run check` reads in a 3D scene) |
 | `solid.ts` | `slab` (a flat body from an outline; not the `slab` of `panel.ts`), `ribbon`, `field`, `setField`, `heights` (a physical product; `product.md`) |
@@ -90,6 +91,8 @@ npm run typecheck
 ```
 
 Iterate on stills of a few frames; render the video only to review motion.
+
+**A 60 fps delivery** is the same film with a second id: `{...FILM, id: '<id>60', fps: 60, durationInFrames: DURATION * 2}`, a component that reads its beats at `useCurrentFrame() * (30 / fps)`, and `src/<id>60/timing.ts` that imports `../<id>/timing.ts` and doubles every frame. Every command takes that id; the look sheet and the gate are those of the first.
 
 **Long commands go to the background.** With no graphics card a 21 s drawn film takes about 2.5 min for `review` and 11 min for `master`, a 3D finish half an hour or more: longer than many agents let one command run. Start them in the background, read the log, and wait for the "wrote …" line. `check`, `jumps`, `stray` and
 `review` of one film run one after the other ("A farm is already running" means the last one has not finished).
